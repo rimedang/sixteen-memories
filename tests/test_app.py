@@ -333,3 +333,11 @@ def test_memory_without_description_is_shown(client):
     # 설명을 지어내지 않도록 설명은 선택 항목 (제목·분류·사진만 있는 추억도 표시)
     html = client.get("/result?region=test-a&year=2016").get_data(as_text=True)
     assert "설명 없는 추억 F" in html
+
+
+def test_site_is_hidden_from_search_engines(client):
+    # 시연용 배포: robots.txt와 noindex로 검색엔진 노출을 막는다.
+    robots = client.get("/robots.txt")
+    assert robots.status_code == 200
+    assert "Disallow: /" in robots.get_data(as_text=True)
+    assert 'name="robots" content="noindex' in client.get("/").get_data(as_text=True)

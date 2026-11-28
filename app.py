@@ -71,6 +71,11 @@ def create_app(db_path=DATABASE_PATH, current_year=None):
             birth_year=request.args.get("birth_year", ""),
         ), status
 
+    @app.route("/robots.txt")
+    def robots_txt():
+        # 시연용 배포: 검색엔진이 사이트를 수집하지 않도록 막는다.
+        return "User-agent: *\nDisallow: /\n", 200, {"Content-Type": "text/plain; charset=utf-8"}
+
     @app.route("/")
     def index():
         return show_input_page()
